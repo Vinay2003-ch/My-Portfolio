@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Resume - My Portfolio{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>My Resume</h1>
+        <p class="breadcrumb">Home > Resume</p>
+                    <p><strong>Chilakabathula Vinay Kumar</strong><br>
+                    Khammam, Telangana | 6301526129 | <a href="mailto:vinaykumarchilakabathula@gmail.com">vinaykumarchilakabathula@gmail.com</a> | <a href="https://vinay-kumar4596a3335" target="_blank">Portfolio Link</a> | <a href="https://github.com/Vinay2003-ch" target="_blank">GitHub</a><br>
+                    <br>
+                    To work in a professional environment where I can develop my abilities, gain practical experience, and contribute effectively to the organization's goals.
+                    </p>
+    <div class="container">
+        <div class="resume-grid">
+            <div class="resume-upload">
+                    <h3>Technical Skills</h3>
+                    <ul class="skills-list">
+                        <li>Programming Languages: C, PYTHON, JAVA</li>
+                        <li>Web Development: HTML, CSS, JavaScript, jQuery, Node.js</li>
+                        <li>Database: MySQL</li>
+                    </ul>
+                            <span class="file-hint">Supported: PDF, DOC, DOCX, TXT, PNG, JPG (Max 16MB)</span>
+                        </label>
+                <div class="resume-section">
+                    <h3>Certifications</h3>
+                    <ul>
+                        <li>Cisco - Introduction to C Programming</li>
+                        <li>Udemy - Web Development (HTML, CSS, jQuery, JavaScript, Node.js)</li>
+                        <li>Infosys Spring Board - Java Programming Fundamentals</li>
+                        <li>Let's Upgrade - My SQL Bootcamp</li>
+                    </ul>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Projects</h3>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>Room Occupancy Detection System</h4>
+                            <span class="resume-date">2024</span>
+                        </div>
+                        <p>Designed and implemented an automated system to detect room occupancy using sensors and microcontrollers. The system identifies human presence and updates the occupancy status in real time, enabling energy-efficient automation for lights and appliances.</p>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Extra-Curricular Activities</h3>
+                    <ul>
+                        <li>Participated in a college-level hackathon and worked on building an innovative project prototype</li>
+                        <li>Attended a 2-Day Workshop on Advancements in Data Visualization Techniques</li>
+                        <li>Attended a 3-Day Workshop on Data Science, Machine Learning & AI</li>
+                    </ul>
+                </div>
+                        <li>Cloud Deployment (AWS, GCP)</li>
+                        <li>Agile Development</li>
+                    <h3>Education</h3>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>B. Tech, Computer Science and Engineering</h4>
+                            <span class="resume-date">Mother Teresa Institute of Science and Technology, Sathupally</span>
+                        </div>
+                        <p>Aggregate: 75%</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>Intermediate</h4>
+                            <span class="resume-date">Santhiniketan Junior College Sathupalli</span>
+                        </div>
+                        <p>Aggregate: 700</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>10th Class</h4>
+                            <span class="resume-date">V.V Vidyalayam Sathupalli</span>
+                        </div>
+                        <p>Aggregate: 9.8</p>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Declaration</h3>
+                    <p>I hereby declare that the above information is true and correct to the best of my knowledge and belief.</p>
+                    <p><strong>Place:</strong> Khammam<br><strong>Name:</strong> Chilakabathula Vinay Kumar</p>
+                </div>
+                        <div class="resume-header">
+                            <h4>Senior Developer</h4>
+                            <span class="resume-date">2020 - Present</span>
+                        </div>
+                        <p class="company">Tech Company Inc., San Francisco, CA</p>
+                        <ul class="duties-list">
+                            <li>Led a team of 5 developers in designing and implementing microservices architecture</li>
+                            <li>Improved application performance by 40% through optimization and caching strategies</li>
+                            <li>Mentored junior developers and conducted code reviews</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>Full-Stack Developer</h4>
+                            <span class="resume-date">2018 - 2020</span>
+                        </div>
+                        <p class="company">Web Solutions Ltd., New York, NY</p>
+                        <ul class="duties-list">
+                            <li>Developed 5+ web applications using Python Flask and React</li>
+                            <li>Implemented PostgreSQL databases with complex queries and indexing</li>
+                            <li>Deployed applications to AWS and managed cloud infrastructure</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Education</h3>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>Bachelor of Science in Computer Science</h4>
+                            <span class="resume-date">2019</span>
+                        </div>
+                        <p class="company">University Name, City, State</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="uploaded-files-section">
+    <div class="container">
+        <h2>Uploaded Resumes</h2>
+        
+        {% if uploaded_files %}
+        <div class="files-list">
+            {% for file in uploaded_files|reverse %}
+            <div class="file-item">
+                <div class="file-info">
+                    <span class="file-name">{{ file.original_name }}</span>
+                    <span class="file-date">{{ file.upload_time }}</span>
+                </div>
+                <a href="{{ url_for('download', filename=file.filename) }}" class="btn btn-small">Download</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-files">No resumes uploaded yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

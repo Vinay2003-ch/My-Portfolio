@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio - My Portfolio{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>My Portfolio</h1>
+        <p class="breadcrumb">Home > Portfolio</p>
+    </div>
+</div>
+
+<section class="portfolio-section">
+    <div class="container">
+        <div class="section-title">
+              <h2>All Projects</h2>
+              <p class="section-subtitle">Highlighted below is my key academic project and technical skills.</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProjects('all')">All</button>
+            <button class="filter-btn" onclick="filterProjects('python')">Python</button>
+            <button class="filter-btn" onclick="filterProjects('c')">C</button>
+            <button class="filter-btn" onclick="filterProjects('automation')">Automation</button>
+        </div>
+        
+        <div class="projects-grid-full">
+                <div class="project-card-large" data-category="python c automation">
+                    <div class="project-header">
+                        <div class="project-image-large">
+                            <div class="placeholder-image-large">R</div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Room Occupancy Detection System</h3>
+                        <p>Designed and implemented an automated system to detect room occupancy using sensors and microcontrollers. The system identifies human presence and updates the occupancy status in real time, enabling energy-efficient automation for lights and appliances.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">C</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Sensors</span>
+                            <span class="tech-badge">Microcontrollers</span>
+                            <span class="tech-badge">Automation</span>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">7.6</div>
+                    <div class="stat-label">B.Tech CGPA</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">Intermediate</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">9.8</div>
+                    <div class="stat-label">10th Class GPA</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Certifications</div>
+                </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function filterProjects(category) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('.project-card-large');
+    
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    projects.forEach(project => {
+        if (category === 'all') {
+            project.style.display = 'block';
+        } else {
+            project.style.display = project.dataset.category.includes(category) ? 'block' : 'none';
+        }
+    });
+}
+</script>
+{% endblock %}
